@@ -1,0 +1,267 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Messages | Connectly</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+
+    <style>
+        body {
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .messages-page {
+            max-width: 850px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .messages-heading {
+            margin-bottom: 25px;
+        }
+
+        .messages-heading h1 {
+            color: #28243A;
+            font-size: 28px;
+            margin-bottom: 6px;
+        }
+
+        .messages-heading p {
+            color: #777184;
+            font-size: 14px;
+        }
+
+        .inbox-container {
+            background: white;
+            border: 1px solid #eee8f6;
+            border-radius: 18px;
+            overflow: hidden;
+        }
+
+        .inbox-container:has(.notifications-panel:not([hidden])) {
+            overflow: visible;
+        }
+
+        .inbox-top {
+            z-index: 2;
+        }
+
+        .inbox-top {
+            padding: 20px;
+            border-bottom: 1px solid #eee8f6;
+        }
+
+        .inbox-top h2 {
+            color: #28243A;
+            font-size: 18px;
+        }
+
+        .message-list {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .message-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 18px 20px;
+            border-bottom: 1px solid #f0ebf6;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .message-item:hover {
+            background: #faf7ff;
+        }
+
+        .message-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(120deg, #7857e8, #e65aae);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+            overflow: hidden;
+        }
+
+        .message-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .message-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .message-info h3 {
+            color: #28243A;
+            font-size: 15px;
+            margin-bottom: 5px;
+        }
+
+        .message-info p {
+            color: #777184;
+            font-size: 13px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .message-time {
+            color: #9991a7;
+            font-size: 11px;
+            white-space: nowrap;
+        }
+
+        .unread-dot {
+            width: 9px;
+            height: 9px;
+            background: #7857e8;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .empty-inbox {
+            text-align: center;
+            padding: 65px 20px;
+        }
+
+        .empty-inbox .empty-icon {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .empty-inbox h3 {
+            color: #28243A;
+            margin-bottom: 8px;
+        }
+
+        .empty-inbox p {
+            color: #777184;
+            font-size: 14px;
+        }
+
+        .shared-post-preview {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+            padding: 10px;
+            background: #f8f5fc;
+            border-radius: 10px;
+            align-items: center;
+        }
+
+        .shared-post-preview img {
+            width: 55px;
+            height: 55px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .shared-post-preview span {
+            font-size: 12px;
+            color: #686477;
+        }
+
+        .message-details {
+            display: none;
+            padding: 22px;
+            border-top: 1px solid #eee8f6;
+        }
+
+        .message-details.open {
+            display: block;
+        }
+
+        .message-details h3 {
+            color: #7857e8;
+            margin-bottom: 12px;
+        }
+
+        .message-details p {
+            color: #686477;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .message-details img {
+            max-width: 100%;
+            max-height: 300px;
+            object-fit: contain;
+            border-radius: 12px;
+            margin-top: 15px;
+        }
+
+        .back-to-inbox {
+            border: none;
+            background: #f4edff;
+            color: #7857e8;
+            padding: 9px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        @media(max-width: 600px) {
+            .messages-page {
+                margin: 25px auto;
+                padding: 0 12px;
+            }
+
+            .message-item {
+                padding: 15px 12px;
+            }
+
+            .message-time {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="messages-page">
+
+        <div class="messages-heading">
+            <h1>Messages</h1>
+            <p>Your shared posts and conversations in one place.</p>
+        </div>
+
+        <section class="inbox-container">
+
+            <div class="inbox-top">
+                <h2>Your Inbox</h2>
+            </div>
+
+            <div class="message-list" id="messageList"></div>
+
+            <div class="message-details" id="messageDetails"></div>
+
+        </section>
+
+    </main>
+
+    <script src="js/messages.js"></script>
+    <script src="js/notifications.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | Connectly</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/profile.css">
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <nav class="dashboard-nav">
+
+        <a href="home.html" class="nav-logo">
+            connectly<span>.</span>
+        </a>
+
+        <div class="nav-search">
+            <span>⌕</span>
+            <input type="text" id="globalSearch" placeholder="Search Connectly...">
+        </div>
+
+        <div class="nav-actions">
+
+            <a href="messages.html" class="create-post-btn">
+                ✉ Messages
+            </a>
+
+            <a href="create-post.html" class="create-post-btn">
+                + Create Post
+            </a>
+
+            <button id="logoutBtn" class="logout-btn">
+                Logout
+            </button>
+
+        </div>
+
+    </nav>
+
+
+    <!-- PROFILE PAGE -->
+    <main class="profile-page">
+
+        <div class="profile-cover">
+            <div class="cover-decoration"></div>
+        </div>
+
+        <section class="profile-main">
+
+            <div class="profile-top">
+                <div class="profile-avatar" id="profileAvatar">U</div>
+
+                <div class="profile-actions">
+                    <button class="edit-profile-btn" id="editProfileBtn">
+                        Edit Profile
+                    </button>
+                </div>
+            </div>
+
+            <div class="profile-info">
+                <h1 id="profileName">User Name</h1>
+                <p class="profile-username" id="profileUsername">@username</p>
+                <p class="profile-bio" id="profileBio">
+                    Welcome to my Connectly profile!
+                </p>
+            </div>
+
+            <div class="profile-stats">
+                <div class="stat-item">
+                    <strong id="postCount">0</strong>
+                    <span>Posts</span>
+                </div>
+
+                <div class="stat-item">
+                    <button class="follow-list-trigger" type="button" data-follow-list="followers">
+                        <strong id="followerCount">0</strong>
+                        <span>Followers</span>
+                    </button>
+                </div>
+
+                <div class="stat-item">
+                    <button class="follow-list-trigger" type="button" data-follow-list="following">
+                        <strong id="followingCount">0</strong>
+                        <span>Following</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="profile-posts-section">
+
+                <div class="profile-section-heading">
+                    <div>
+                        <h2>Your Posts</h2>
+                        <p>Your latest moments and updates</p>
+                    </div>
+
+                    <a href="create-post.html" class="new-post-link">
+                        + New Post
+                    </a>
+                </div>
+
+                <div class="profile-posts-grid" id="profilePosts"></div>
+
+                <div class="profile-empty" id="emptyPosts" hidden>
+                    <div class="empty-icon">✦</div>
+                    <h3>No posts yet</h3>
+                    <p>Share your first moment with the Connectly community.</p>
+                    <a href="create-post.html">Create your first post</a>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- EDIT PROFILE MODAL -->
+    <div class="modal-overlay" id="editModal" hidden>
+
+        <div class="edit-modal">
+
+            <div class="modal-heading">
+                <div>
+                    <h2>Edit Profile</h2>
+                    <p>Update your personal information.</p>
+                </div>
+
+                <button type="button" class="close-modal" id="closeModalBtn">
+                    ×
+                </button>
+            </div>
+
+            <form id="editProfileForm">
+
+                <label for="editFullName">Full Name</label>
+                <input type="text" id="editFullName" required maxlength="50">
+
+                <label for="editUsername">Username</label>
+                <input type="text" id="editUsername" required maxlength="25">
+
+                <label for="editBio">Bio</label>
+                <textarea
+                    id="editBio"
+                    rows="4"
+                    maxlength="160"
+                    placeholder="Tell people a little about yourself..."
+                ></textarea>
+
+                <div class="modal-buttons">
+
+                    <button type="button" class="cancel-btn" id="cancelEditBtn">
+                        Cancel
+                    </button>
+
+                    <button type="submit" class="save-profile-btn">
+                        Save Changes
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="js/profile.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/follow-lists.js"></script>
+    <script src="js/notifications.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,209 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Explore | Connectly</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/explore.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="dashboard-navbar">
+
+        <div class="dashboard-nav-inner">
+
+            <a href="home.html" class="dashboard-logo">
+                Connectly<span>.</span>
+            </a>
+
+            <div class="nav-search">
+                <span>⌕</span>
+                <input type="search" id="globalSearch" placeholder="Search people and posts...">
+            </div>
+
+            <div class="nav-user">
+
+                <a href="messages.html" class="nav-create-btn">
+                    ✉ Messages
+                </a>
+
+                <a href="create-post.html" class="nav-create-btn">
+                    + Create Post
+                </a>
+
+                <button class="logout-btn" id="logoutBtn">
+                    Log out
+                </button>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- EXPLORE PAGE -->
+    <main class="explore-layout">
+
+        <!-- PAGE HEADING -->
+        <section class="explore-header">
+
+            <div>
+                <span class="explore-label">FIND YOUR COMMUNITY</span>
+
+                <h1>Explore <span>Connectly.</span></h1>
+
+                <p>
+                    Discover interesting people, fresh ideas,
+                    and moments worth sharing.
+                </p>
+            </div>
+
+        </section>
+
+
+        <!-- SEARCH -->
+        <section class="explore-search-section">
+
+            <div class="explore-search-box">
+                <span>⌕</span>
+
+                <input
+                    type="search"
+                    id="exploreSearch"
+                    placeholder="Search posts, people, or interests..."
+                >
+
+                <button id="clearSearch" type="button">
+                    Clear
+                </button>
+            </div>
+
+            <div class="search-tabs">
+                <button class="search-tab active" data-search-type="all">
+                    All
+                </button>
+
+                <button class="search-tab" data-search-type="posts">
+                    Posts
+                </button>
+
+                <button class="search-tab" data-search-type="people">
+                    People
+                </button>
+            </div>
+
+        </section>
+
+
+        <!-- CATEGORIES -->
+        <section class="category-section">
+
+            <div class="section-title">
+                <div>
+                    <h2>Explore your interests</h2>
+                    <p>Find content around the things you enjoy.</p>
+                </div>
+            </div>
+
+            <div class="category-list">
+
+                <button class="category-btn active" data-category="all">
+                    <span>✦</span> All
+                </button>
+
+                <button class="category-btn" data-category="technology">
+                    <span>⌘</span> Technology
+                </button>
+
+                <button class="category-btn" data-category="photography">
+                    <span>◉</span> Photography
+                </button>
+
+                <button class="category-btn" data-category="art">
+                    <span>✿</span> Art & Design
+                </button>
+
+                <button class="category-btn" data-category="lifestyle">
+                    <span>♡</span> Lifestyle
+                </button>
+
+                <button class="category-btn" data-category="travel">
+                    <span>⌖</span> Travel
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- PEOPLE RESULTS -->
+        <section class="people-results" id="peopleSection">
+
+            <div class="section-title">
+                <div>
+                    <h2>People to discover</h2>
+                    <p>Meet people who share your interests.</p>
+                </div>
+            </div>
+
+            <div class="people-grid" id="peopleGrid">
+                <!-- People are added using JavaScript -->
+            </div>
+
+        </section>
+
+
+        <!-- POSTS -->
+        <section class="explore-posts-section">
+
+            <div class="section-title">
+                <div>
+                    <h2>Discover posts</h2>
+                    <p>A little inspiration from the community.</p>
+                </div>
+
+                <span id="postCount" class="post-count"></span>
+            </div>
+
+            <div class="explore-grid" id="exploreGrid">
+                <!-- Posts are added using JavaScript -->
+            </div>
+
+        </section>
+
+
+        <!-- EMPTY MESSAGE -->
+        <div id="exploreEmpty" class="explore-empty" hidden>
+            <div>⌕</div>
+            <h3>No results found</h3>
+            <p>Try another search or choose a different category.</p>
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="explore-footer">
+        <a href="home.html">← Back to Home</a>
+        <span>© 2026 Connectly</span>
+    </footer>
+
+
+    <script src="js/explore.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/notifications.js"></script>
+
+</body>
+</html>

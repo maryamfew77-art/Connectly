@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Post | Connectly</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/create-post.css">
+</head>
+<body>
+
+    <nav class="dashboard-nav">
+   <a href="index.html" class="nav-logo">connectly<span>.</span></a>     
+        <div class="nav-search">
+            <span>⌕</span>
+            <input type="text" id="globalSearch" placeholder="Search Connectly...">
+        </div>
+
+        <div class="nav-actions">
+            <a href="profile.html" class="profile-nav-link">My Profile</a>
+            <button id="logoutBtn" class="logout-btn">Logout</button>
+        </div>
+    </nav>
+
+    <main class="create-page">
+
+        <div class="create-heading">
+            <span class="heading-label">SHARE SOMETHING NEW</span>
+            <h1>Create a Post</h1>
+            <p>Share your thoughts, creativity and moments with your community.</p>
+        </div>
+
+        <div class="create-layout">
+
+            <section class="create-form-card">
+
+                <form id="createPostForm">
+
+                    <div class="creator-info">
+                        <div class="creator-avatar" id="creatorAvatar">U</div>
+                        <div>
+                            <h3 id="creatorName">Your Name</h3>
+                            <p>Posting to everyone</p>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="postCaption">What's on your mind?</label>
+                        <textarea
+                            id="postCaption"
+                            placeholder="Write something you'd like to share..."
+                            maxlength="1000"
+                            required
+                        ></textarea>
+                        <div class="caption-footer">
+                            <span>Share your thoughts with the community.</span>
+                            <span id="characterCount">0 / 1000</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="postCategory">Choose a category</label>
+                        <select id="postCategory" required>
+                            <option value="">Select a category</option>
+                            <option value="Technology">Technology</option>
+                            <option value="Photography">Photography</option>
+                            <option value="Art & Design">Art & Design</option>
+                            <option value="Lifestyle">Lifestyle</option>
+                            <option value="Travel">Travel</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Add an image <span>(Optional)</span></label>
+
+                        <label for="postImage" class="image-upload-area" id="uploadArea">
+                            <div class="upload-icon">＋</div>
+                            <h3>Upload an image</h3>
+                            <p>Click to browse your device</p>
+                            <small>PNG, JPG or WEBP</small>
+                        </label>
+
+                        <input
+                            type="file"
+                            id="postImage"
+                            accept="image/png, image/jpeg, image/webp"
+                            hidden
+                        >
+
+                        <div class="image-preview" id="imagePreview" hidden>
+                            <img id="previewImage" src="" alt="Post image preview">
+                            <button type="button" id="removeImageBtn">Remove Image ×</button>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <a href="home.html" class="cancel-post-btn">Cancel</a>
+                        <button type="submit" class="publish-post-btn" id="publishBtn">
+                            Publish Post →
+                        </button>
+                    </div>
+
+                    <p class="form-message" id="formMessage"></p>
+
+                </form>
+
+            </section>
+
+            <aside class="post-preview-card">
+                <h3>Post Preview</h3>
+                <p class="preview-subtitle">This is how your post will look.</p>
+
+                <div class="preview-post">
+                    <div class="preview-user">
+                        <div class="preview-avatar" id="previewAvatar">U</div>
+                        <div>
+                            <strong id="previewName">Your Name</strong>
+                            <span>@<span id="previewUsername">username</span> · Just now</span>
+                        </div>
+                    </div>
+
+                    <p class="preview-caption" id="previewCaption">
+                        Your post caption will appear here...
+                    </p>
+
+                    <img id="previewPostImage" class="preview-post-image" src="" alt="Post preview" hidden>
+
+                    <div class="preview-category" id="previewCategory">
+                        Your category
+                    </div>
+
+                    <div class="preview-post-stats">
+                        <span>♡ 0 Likes</span>
+                        <span>0 Comments</span>
+                    </div>
+                </div>
+
+                <div class="preview-tip">
+                    <span>✦</span>
+                    <p>Good posts start with something worth sharing. Be yourself!</p>
+                </div>
+            </aside>
+
+        </div>
+    </main>
+
+    <script src="js/create-post.js"></script>
+<script src="js/main.js"></script>
+    <script src="js/notifications.js"></script>
+
+</body>
+</html>

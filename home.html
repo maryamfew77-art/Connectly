@@ -1,0 +1,220 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Home | Connectly</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+
+<body>
+
+    <!-- TOP NAVIGATION -->
+    <header class="dashboard-navbar">
+
+        <div class="dashboard-nav-inner">
+
+            <a href="home.html" class="dashboard-logo">
+                Connectly<span>.</span>
+            </a>
+
+            <div class="nav-search">
+                <span>⌕</span>
+                <input type="search" id="globalSearch" placeholder="Search people and posts...">
+            </div>
+
+            <div class="nav-user">
+
+                <a href="messages.html" class="nav-create-btn">
+                    ✉ Messages
+                </a>
+
+                <a href="create-post.html" class="nav-create-btn">
+                    + Create Post
+                </a>
+
+                <button class="logout-btn" id="logoutBtn">
+                    Log out
+                </button>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- MAIN DASHBOARD -->
+    <main class="dashboard-layout">
+
+        <!-- LEFT SIDEBAR -->
+        <aside class="left-sidebar">
+
+            <div class="sidebar-profile">
+
+                <div class="profile-avatar" id="sidebarAvatar">
+                    <span id="sidebarInitial">U</span>
+                </div>
+
+                <h3 id="sidebarName">Your Name</h3>
+                <p id="sidebarUsername">@username</p>
+
+                <div class="profile-stats">
+                    <div>
+                        <button class="follow-list-trigger" type="button" data-follow-list="followers">
+                            <strong id="sidebarFollowers">0</strong>
+                            <span>Followers</span>
+                        </button>
+                    </div>
+
+                    <div>
+                        <button class="follow-list-trigger" type="button" data-follow-list="following">
+                            <strong id="sidebarFollowing">0</strong>
+                            <span>Following</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <nav class="sidebar-nav">
+
+                <a href="home.html" class="sidebar-link active">
+                    <span>⌂</span>
+                    Home
+                </a>
+
+                <a href="explore.html" class="sidebar-link">
+                    <span>⌕</span>
+                    Explore
+                </a>
+
+                <a href="profile.html" class="sidebar-link">
+                    <span>◎</span>
+                    My Profile
+                </a>
+
+                <a href="create-post.html" class="sidebar-link">
+                    <span>＋</span>
+                    Create Post
+                </a>
+
+                <a href="messages.html" class="sidebar-link">
+                    <span>✉</span>
+                    Messages
+                </a>
+
+            </nav>
+
+
+            <div class="sidebar-bottom">
+                <p>Made for meaningful connections.</p>
+                <span>© 2026 Connectly</span>
+            </div>
+
+        </aside>
+
+
+        <!-- CENTER FEED -->
+        <section class="feed-section">
+
+            <div class="feed-heading">
+                <div>
+                    <span class="feed-label">YOUR COMMUNITY</span>
+                    <h1>Home Feed</h1>
+                    <p>See what's happening around you.</p>
+                </div>
+
+                <a href="create-post.html" class="mobile-create-btn">
+                    + Post
+                </a>
+            </div>
+
+
+            <!-- CREATE POST PROMPT -->
+            <div class="quick-post-card">
+
+                <div class="quick-post-avatar" id="quickPostAvatar">
+                    U
+                </div>
+
+                <a href="create-post.html" class="quick-post-input">
+                    What's on your mind?
+                </a>
+
+                <a href="create-post.html" class="quick-post-action">
+                    ＋
+                </a>
+
+            </div>
+
+
+            <!-- FEED POSTS -->
+            <div class="posts-container" id="postsContainer">
+
+                <!-- Posts will be inserted here using JavaScript -->
+
+            </div>
+
+        </section>
+
+
+        <!-- RIGHT SIDEBAR -->
+        <aside class="right-sidebar">
+
+            <div class="suggestion-card">
+
+                <div class="suggestion-heading">
+                    <h3>People you may know</h3>
+                    <span>✦</span>
+                </div>
+
+                <p class="suggestion-subtitle">
+                    Find more people to connect with.
+                </p>
+
+                <div id="suggestionsContainer">
+                    <!-- Suggestions will be inserted using JavaScript -->
+                </div>
+
+                <a href="explore.html" class="see-more-link">
+                    Discover more people →
+                </a>
+
+            </div>
+
+
+            <div class="community-card">
+                <span class="community-icon">✧</span>
+
+                <h3>Your space, your people.</h3>
+
+                <p>
+                    Share your interests and discover
+                    new connections on Connectly.
+                </p>
+
+                <a href="explore.html">Explore Connectly →</a>
+            </div>
+
+        </aside>
+
+    </main>
+
+
+    <script src="js/feed.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/follow-lists.js"></script>
+    <script src="js/notifications.js"></script>
+
+</body>
+</html>

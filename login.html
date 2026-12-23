@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Log In | Connectly</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+
+<body>
+
+    <div class="auth-page">
+
+        <a href="index.html" class="auth-logo">
+            Connectly<span>.</span>
+        </a>
+
+        <div class="auth-card">
+
+            <div class="auth-heading">
+                <span class="auth-tag">WELCOME BACK</span>
+
+                <h1>Good to see you <span>again.</span></h1>
+
+                <p>Log in to catch up with your people.</p>
+            </div>
+
+            <div id="authMessage" class="auth-message"></div>
+
+            <form id="loginForm">
+
+                <div class="form-group">
+                    <label for="loginEmail">Email address</label>
+
+                    <input
+                        type="email"
+                        id="loginEmail"
+                        placeholder="Enter your email"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+
+                    <div class="label-row">
+                        <label for="loginPassword">Password</label>
+                    </div>
+
+                    <div class="password-wrapper">
+                        <input
+                            type="password"
+                            id="loginPassword"
+                            placeholder="Enter your password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="toggle-password"
+                            data-target="loginPassword"
+                        >
+                            Show
+                        </button>
+                    </div>
+
+                </div>
+
+                <div class="form-options">
+
+                    <label class="remember-label">
+                        <input type="checkbox" id="rememberMe">
+                        <span>Remember me</span>
+                    </label>
+
+                    <a href="#" id="forgotPassword">Forgot password?</a>
+
+                </div>
+
+                <button type="submit" class="auth-submit">
+                    Log In
+                </button>
+
+            </form>
+
+            <div class="auth-divider">
+                <span>OR</span>
+            </div>
+
+            <p class="auth-switch">
+                New to Connectly?
+                <a href="signup.html">Create an account</a>
+            </p>
+
+        </div>
+
+        <p class="auth-footer">
+            By continuing, you agree to Connectly's community guidelines.
+        </p>
+
+    </div>
+
+    <script src="js/auth.js"></script>
+
+</body>
+</html>
